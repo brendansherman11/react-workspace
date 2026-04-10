@@ -5,8 +5,12 @@ import './App.css';
 import {AddTodo} from "./AddTodo";
 import { TodoItem, type ITodoItem } from './TodoItem';
 import type { Theme } from './styled'; 
+import { PrimaryButton } from "./atoms/Button";
 
- const THEME: Theme = {
+//import { Button } from "./atoms";
+
+const THEME: Theme = {
+  is_dark_theme: true,
   colors: {
     primary: "#aa3bff",
     primary_light: "rgba(170, 59, 255, 0.5)",
@@ -86,6 +90,8 @@ const handleUpdateTodoValue = ({id, value}: ITodoItem) => {
       <section id="center">
          <AddTodo handleAddTodo={handleAddTodo} />
       </section>
+
+      <PrimaryButton> Click me </PrimaryButton>
 
       <ul className="ticks">
         {todoList.map((todo) => {
