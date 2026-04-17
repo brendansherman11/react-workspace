@@ -31,16 +31,48 @@ const THEME: Theme = {
   * API Integration and database
   */
 
+// useEffect
 
 
-function App() { 
-  const [todoList, setTodoList] = React.useState([{
-    id: "1",
-    value: "Complete chores",
-  }, {
-    id: "2",
-    value: "Buy groceries",
-  }]);
+
+// useSyncExternalStore
+
+const STORAGE_KEY = "todos"
+
+const initializeTodos = (): ITodoItem[] => {
+  const todo = localStorage.getItem(STORAGE_KEY);
+
+  if (todo) {
+    return JSON.parse(todo) as ITodoItem[];
+  }
+
+  return [
+    {
+      id: "1",
+      value: "Default value 1",
+    },
+    {
+      id: "2",
+      value: "Default value2",
+    }
+  ];
+};
+
+
+export function App() { 
+  const [todoList, setTodoList] = React.useState<ITodoItem[]>(initializeTodos);
+
+  React.useEffect(()=> {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todoList));
+  }, [todoList]);
+
+
+  /*
+  * retrieve todos from local storage
+  * set todos to local storage
+  * update todos in local storage
+  * delete todos from local storage
+  */
 
   const handleAddTodo = (newTodo: string) => {
     setTodoList((prevState) => {

@@ -31,6 +31,25 @@ export const TodoItem = ({ todo, deleteTodoItemFn, handleUpdateTodoValue }: Todo
         setIsEditing(false);
     }
 
+    // before, dep update, on mount & remount
+    React.useEffect(() => {
+        console.log(`TodoItem mounted ${todo.value}`)
+        
+        // unmount - cleanup 
+        return () => {
+            console.log(`TodoItem unmounted ${todo.value}`)
+        }
+
+    }, []);
+
+    // cleanup = after = unmount
+    React.useEffect(() => {
+        
+        return () => {
+
+        }
+
+    }, [false]);
 
 
     return (
